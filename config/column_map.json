@@ -1,0 +1,42 @@
+{
+  "diabetes": {
+    "No_of_Pregnancies": "Pregnancies",
+    "Glucose_Level": "Glucose",
+    "Blood_Pressure": "BloodPressure",
+    "Skin_Thickness": "SkinThickness",
+    "Insulin_Level": "Insulin",
+    "Body_Mass_Index": "BMI",
+    "Pedigree_Function": "DiabetesPedigreeFunction",
+    "Patient_Age": "Age",
+    "Diagnosis": "Outcome"
+  },
+  "heart": {
+    "Patient_Age": "age",
+    "Gender": "sex",
+    "Chest_Pain_Type": "cp",
+    "Resting_BP": "trestbps",
+    "Cholesterol": "chol",
+    "Fasting_Blood_Sugar": "fbs",
+    "Rest_ECG": "restecg",
+    "Max_Heart_Rate": "thalach",
+    "Exercise_Angina": "exang",
+    "ST_Depression": "oldpeak",
+    "ST_Slope": "slope",
+    "Major_Vessels": "ca",
+    "Thalassemia": "thal",
+    "Diagnosis": "target"
+  },
+  "liver": {
+    "Patient_Age": "Age",
+    "Patient_Gender": "Gender",
+    "Tot_Bilirubin": "Total_Bilirubin",
+    "Dir_Bilirubin": "Direct_Bilirubin",
+    "Alk_Phosphotase": "Alkaline_Phosphotase",
+    "Alamine_Aminotrans": "Alamine_Aminotransferase",
+    "Aspartate_Aminotrans": "Aspartate_Aminotransferase",
+    "Tot_Protiens": "Total_Protiens",
+    "Albumin_Level": "Albumin",
+    "AG_Ratio": "Albumin_and_Globulin_Ratio",
+    "Liver_Disease": "Dataset"
+  }
+}

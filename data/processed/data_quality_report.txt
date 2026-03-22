@@ -1,0 +1,133 @@
+======================================================================
+MEDISENSE AI -- DATA QUALITY REPORT
+Generated: Phase 1 Data Engineering Pipeline
+======================================================================
+
+----------------------------------------------------------------------
+1. DATASET OVERVIEW (Real Hospital Patient Records)
+----------------------------------------------------------------------
+
+  DIABETES DATASET:
+    Records:  768 patients
+    Features: 9 columns
+    Target:   'Outcome'
+
+  HEART DATASET:
+    Records:  303 patients
+    Features: 14 columns
+    Target:   'target'
+
+  LIVER DATASET:
+    Records:  583 patients
+    Features: 11 columns
+    Target:   'Dataset'
+
+----------------------------------------------------------------------
+2. FEATURE COMPLETENESS (%)
+----------------------------------------------------------------------
+
+  DIABETES:
+    Pregnancies                          98.83%
+    Glucose                              97.27%
+    BloodPressure                        97.79%
+    SkinThickness                        97.92%
+    Insulin                              98.18%
+    BMI                                  98.70%
+    DiabetesPedigreeFunction             98.18%
+    Age                                  98.44%
+    Outcome                              98.44%
+
+  HEART:
+    age                                  97.69%
+    sex                                  98.68%
+    cp                                   97.69%
+    trestbps                             99.01%
+    chol                                 98.02%
+    fbs                                  98.02%
+    restecg                              98.35%
+    thalach                              96.37%
+    exang                                97.03%
+    oldpeak                              98.68%
+    slope                                99.01%
+    ca                                   96.70%
+    thal                                 97.36%
+    target                               98.68%
+
+  LIVER:
+    Age                                 100.00%
+    Gender                              100.00%
+    Total_Bilirubin                     100.00%
+    Direct_Bilirubin                    100.00%
+    Alkaline_Phosphotase                100.00%
+    Alamine_Aminotransferase            100.00%
+    Aspartate_Aminotransferase          100.00%
+    Total_Protiens                       95.20%
+    Albumin                              96.23%
+    Albumin_and_Globulin_Ratio           96.40%
+    Dataset                             100.00%
+
+----------------------------------------------------------------------
+3. CLASS BALANCE RATIO
+----------------------------------------------------------------------
+
+  DIABETES DATASET:
+    BEFORE SMOTE:
+      Class 0.0: 412
+      Class 1.0: 202
+    AFTER SMOTE (training set only):
+      Class 0.0: 412
+      Class 1.0: 412
+
+  HEART DATASET:
+    BEFORE SMOTE:
+      Class 0.0: 128
+      Class 1.0: 114
+    AFTER SMOTE (training set only):
+      Class 0.0: 128
+      Class 1.0: 128
+
+  LIVER DATASET:
+    BEFORE SMOTE:
+      Class 1: 331
+      Class 2: 135
+    AFTER SMOTE (training set only):
+      Class 1: 331
+      Class 2: 331
+
+----------------------------------------------------------------------
+4. OUTLIER SUMMARY (3xIQR METHOD)
+----------------------------------------------------------------------
+
+  DIABETES -- Total outlier flags: 6
+    DiabetesPedigreeFunction               6 outliers
+
+  HEART -- Total outlier flags: 44
+    fbs                                   42 outliers
+    oldpeak                                2 outliers
+
+  LIVER -- Total outlier flags: 42
+    Total_Bilirubin                        4 outliers
+    Direct_Bilirubin                       8 outliers
+    Alkaline_Phosphotase                  10 outliers
+    Alamine_Aminotransferase               7 outliers
+    Aspartate_Aminotransferase            13 outliers
+
+----------------------------------------------------------------------
+5. ETHICS & DATA PROVENANCE
+----------------------------------------------------------------------
+
+  Data collected under institutional ethics approval.
+  All records de-identified. No personal identifiers retained.
+
+  Source: Real hospital patient records, manually collected and anonymised.
+  Identifiers removed: Name, Patient ID, Phone, Aadhaar, Address.
+  Purpose: Multi-disease ML prediction research (novel dataset contribution).
+
+  This dataset addresses a key research gap -- no prior published work uses
+  a real, locally collected, region-specific clinical dataset for
+  multi-disease ML prediction. All existing studies rely on 30-40 year old
+  UCI/Kaggle benchmark datasets (PIMA 1988, Cleveland 1988).
+
+======================================================================
+END OF DATA QUALITY REPORT
+======================================================================

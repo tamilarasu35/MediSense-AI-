@@ -1,0 +1,23 @@
+--- DIABETES ---
+Logistic Regression|AUC=0.8951|F1=0.7477|Recall=0.7843|MCC=0.6154
+Random Forest|AUC=0.8785|F1=0.7083|Recall=0.6667|MCC=0.5794 BEST
+Support Vector Machine|AUC=0.8719|F1=0.7308|Recall=0.7451|MCC=0.5938
+XGBoost|AUC=0.8599|F1=0.7129|Recall=0.7059|MCC=0.5729
+K-Nearest Neighbours|AUC=0.8090|F1=0.6726|Recall=0.7451|MCC=0.4914
+Decision Tree|AUC=0.6777|F1=0.5741|Recall=0.6078|MCC=0.3464
+
+--- HEART ---
+Logistic Regression|AUC=0.8330|F1=0.7692|Recall=0.6897|MCC=0.6140
+Support Vector Machine|AUC=0.7651|F1=0.7692|Recall=0.6897|MCC=0.6140
+Random Forest|AUC=0.7619|F1=0.6400|Recall=0.5517|MCC=0.4157 BEST
+XGBoost|AUC=0.7101|F1=0.5957|Recall=0.4828|MCC=0.3917
+Decision Tree|AUC=0.6665|F1=0.6154|Recall=0.5517|MCC=0.3431
+K-Nearest Neighbours|AUC=0.6196|F1=0.6182|Recall=0.5862|MCC=0.3080
+
+--- LIVER ---
+K-Nearest Neighbours|AUC=0.4665|F1=0.3579|Recall=0.5000|MCC=-0.0274
+Logistic Regression|AUC=0.4493|F1=0.3564|Recall=0.5294|MCC=-0.0559
+Support Vector Machine|AUC=0.4385|F1=0.2469|Recall=0.2941|MCC=-0.1405
+Random Forest|AUC=0.4318|F1=0.2143|Recall=0.1765|MCC=-0.0189 BEST
+Decision Tree|AUC=0.4075|F1=0.1714|Recall=0.1765|MCC=-0.1820
+XGBoost|AUC=0.4054|F1=0.2222|Recall=0.2059|MCC=-0.0622

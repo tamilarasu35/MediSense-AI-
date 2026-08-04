@@ -1,0 +1,80 @@
+# ─────────────────────────────────────────────────────────
+# MediSense AI — Docker Compose Full Stack (Phase 7)
+# 4 Services: PostgreSQL, FastAPI Backend, MLflow Server, Streamlit UI
+# ─────────────────────────────────────────────────────────
+version: "3.9"
+
+services:
+  # ── 1. PostgreSQL Database ──────────────────────────────
+  db:
+    image: postgres:15
+    container_name: medisense_db
+    environment:
+      POSTGRES_DB: medisense_db
+      POSTGRES_USER: medisense_user
+      POSTGRES_PASSWORD: medisense_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medisense_user -d medisense_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ── 2. MLflow Tracking Server ───────────────────────────
+  mlflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.mlflow
+    container_name: medisense_mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/app/mlruns
+      - ./mlflow.db:/app/mlflow.db
+
+  # ── 3. FastAPI Backend API ──────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: medisense_api
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      mlflow:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql://medisense_user:medisense_pass@db:5432/medisense_db
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    volumes:
+      - ./models:/app/models:ro
+      - ./preprocessing:/app/preprocessing:ro
+      - ./data:/app/data:ro
+      - ./benchmark_results.csv:/app/benchmark_results.csv:ro
+
+  # ── 4. Streamlit Clinical Frontend ──────────────────────
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    container_name: medisense_frontend
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_started
+    environment:
+      API_URL: http://api:8000
+    volumes:
+      - ./models:/app/models:ro
+      - ./preprocessing:/app/preprocessing:ro
+      - ./data:/app/data:ro
+      - ./benchmark_results.csv:/app/benchmark_results.csv:ro
+
+volumes:
+  pgdata:

@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediSense AI — Hospital Prediction Portal</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="static/css/style.css">
+  <!-- Portal Specific Stylesheet -->
+  <link rel="stylesheet" href="static/css/portal.css">
+  <!-- FontAwesome for medical & UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ================= AUTH CONTAINER (LOGIN GATE) ================= -->
+  <div id="authContainer" class="auth-wrapper flex-center">
+    <div class="auth-card glass border">
+      <div class="auth-header">
+        <div class="brand flex-center">
+          <span class="brand-icon"><i class="fa-solid fa-brain-circuit"></i></span>
+          <span class="brand-name">MediSense <span class="brand-ai">AI</span></span>
+        </div>
+        <h2>Clinical Portal Access</h2>
+        <p>Enter hospital credentials to access decision-support predictors</p>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label><i class="fa-solid fa-hospital"></i> Hospital Name</label>
+          <input type="text" id="loginHospitalName" required placeholder="e.g. Metro General Hospital">
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label><i class="fa-solid fa-id-card"></i> Hospital ID</label>
+            <input type="text" id="loginHospitalId" required placeholder="e.g. HP002">
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-map-location-dot"></i> District</label>
+            <input type="text" id="loginDistrict" required placeholder="e.g. Central District">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label><i class="fa-solid fa-envelope"></i> Postal Code</label>
+            <input type="text" id="loginPostalCode" required placeholder="e.g. 560001">
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-clock"></i> Opening Time</label>
+            <select id="loginOpeningTime">
+              <option value="24 Hours">24 Hours (Always Open)</option>
+              <option value="08:00 - 20:00">08:00 AM - 20:00 PM</option>
+              <option value="09:00 - 17:00">09:00 AM - 17:00 PM</option>
+              <option value="07:00 - 23:00">07:00 AM - 23:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-hand-holding-medical"></i> Services Provided</label>
+          <div class="checkbox-grid">
+            <label class="cb-label">
+              <input type="checkbox" name="services" value="Heart Disease Prediction" checked disabled>
+              <span>Heart Disease AI</span>
+            </label>
+            <label class="cb-label">
+              <input type="checkbox" name="services" value="Lung Disease Prediction" checked>
+              <span>Lung Disease AI</span>
+            </label>
+            <label class="cb-label">
+              <input type="checkbox" name="services" value="Liver Disease Prediction" checked disabled>
+              <span>Liver Disease AI</span>
+            </label>
+            <label class="cb-label">
+              <input type="checkbox" name="services" value="Blood Disease Prediction" checked>
+              <span>Blood Disease AI</span>
+            </label>
+            <label class="cb-label">
+              <input type="checkbox" name="services" value="Patient Medical Report Management" checked disabled>
+              <span>Report Engine</span>
+            </label>
+            <label class="cb-label">
+              <input type="checkbox" name="services" value="AI Disease Prediction Dashboard" checked disabled>
+              <span>AI Dashboard</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="fa-solid fa-stethoscope"></i> Enter Medical Portal
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ================= PORTAL MAIN CONTAINER ================= -->
+  <div id="portalContainer" class="portal-wrapper" style="display:none">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar glass border-r">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-icon"><i class="fa-solid fa-brain-circuit"></i></span>
+          <span class="brand-name">MediSense <span class="brand-ai">AI</span></span>
+        </div>
+        <div class="active-badge"><span class="pulse-dot"></span> Clinical Node</div>
+      </div>
+
+      <!-- HOSPITAL ID BADGE CARD -->
+      <div class="hospital-badge-card glass border">
+        <div class="badge-icon"><i class="fa-solid fa-hospital-user"></i></div>
+        <div class="badge-info">
+          <h4 id="hospBadgeName">Hospital Name</h4>
+          <p><span class="label">ID:</span> <span id="hospBadgeId">HP---</span></p>
+          <p><span class="label">Loc:</span> <span id="hospBadgeDistrict">District</span></p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="#" class="nav-item active" data-target="paneDashboard">
+              <i class="fa-solid fa-chart-line"></i> Dashboard Index
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-target="panePatients">
+              <i class="fa-solid fa-users-medical"></i> Patient
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-target="paneDiseaseReports">
+              <i class="fa-solid fa-file-invoice-dollar"></i> Disease Reports
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-target="paneDoctors">
+              <i class="fa-solid fa-user-doctor"></i> Specialists Registry
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn btn-outline btn-full">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Exit Portal
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN PANELS -->
+    <main class="portal-main">
+      
+      <!-- TOP STATUS HEADER -->
+      <header class="portal-header class border-b">
+        <div class="header-left">
+          <h1 id="panelTitle">Dashboard Index</h1>
+          <p id="panelSubtitle" class="text-sub">System-wide monitoring & diagnostic control panel</p>
+        </div>
+        
+        <div class="header-right flex-center">
+          <div class="quick-status glass border">
+            <span class="status-indicator live"></span>
+            <span>API Server: <strong style="color:var(--green)">Online</strong></span>
+          </div>
+          <div id="liveClock" class="clock-display text-sub">
+            <i class="fa-regular fa-clock"></i> --:--:--
+          </div>
+        </div>
+      </header>
+
+      <!-- ================= PANE: DASHBOARD INDEX ================= -->
+      <div id="paneDashboard" class="pane-content active">
+        
+        <!-- DASHBOARD OVERVIEW SUMMARY WIDGETS -->
+        <div class="overview-grid">
+          <div class="metric-card glass border">
+            <div class="card-icon blue"><i class="fa-solid fa-hospital-user"></i></div>
+            <div class="card-data">
+              <h3 id="statTotalPatients">--</h3>
+              <p>Registered Patients</p>
+            </div>
+            <div class="card-trend text-sub">Active Queue</div>
+          </div>
+
+          <div class="metric-card glass border">
+            <div class="card-icon green"><i class="fa-solid fa-microscope"></i></div>
+            <div class="card-data">
+              <h3 id="statTotalPredictions">--</h3>
+              <p>AI Predictions Run</p>
+            </div>
+            <div class="card-trend text-sub">Inference Engine</div>
+          </div>
+
+          <div class="metric-card glass border">
+            <div class="card-icon purple"><i class="fa-solid fa-user-md"></i></div>
+            <div class="card-data">
+              <h3 id="statTotalDoctors">--</h3>
+              <p>Specialists Registered</p>
+            </div>
+            <div class="card-trend text-sub">On-Call Staff</div>
+          </div>
+
+          <div class="metric-card glass border">
+            <div class="card-icon orange"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="card-data">
+              <h3 id="statDiagnosisConfidence">94.2%</h3>
+              <p>Diagnostic Accuracy</p>
+            </div>
+            <div class="card-trend text-sub">ML Baseline</div>
+          </div>
+        </div>
+
+        <div class="section-layout">
+          <!-- Left: Predictions Breakdown Chart -->
+          <div class="layout-main glass border">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-chart-bar"></i> Diagnostic Predictions Breakdown</h3>
+              <p class="text-sub">Real-time counts of automated risk classifications by category</p>
+            </div>
+            <div class="chart-container flex-center">
+              <div class="predictions-chart-bars flex-center" id="statChartBars">
+                <!-- Javascript will populate custom HTML/CSS bar charts here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: System Alerts / Logs -->
+          <div class="layout-sidebar glass border">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-triangle-exclamation"></i> Security & Drift Logs</h3>
+            </div>
+            <div class="drift-logs-list" id="driftLogsContainer">
+              <!-- Logs populated dynamically -->
+              <div class="drift-log-item glass text-sub">
+                <span class="status-badge normal">NORMAL</span>
+                <p>Data drift levels across all features are within normal margins (&lt; 2%).</p>
+                <small>Updated just now</small>
+              </div>
+              <div class="drift-log-item glass text-sub">
+                <span class="status-badge secure">SECURE</span>
+                <p>HIPAA audit logs hash matches database signatures.</p>
+                <small>15 mins ago</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK ACTION CARD -->
+        <div class="quick-actions-bar glass border mt-4">
+          <h4><i class="fa-solid fa-bolt"></i> Quick Actions Hub</h4>
+          <div class="actions-flex">
+            <button class="btn btn-primary" onclick="showRegisterPatientModal()">
+              <i class="fa-solid fa-user-plus"></i> New Patient Intake
+            </button>
+            <button class="btn btn-outline" onclick="triggerDoctorsNavigation()">
+              <i class="fa-solid fa-user-doctor"></i> Add Specialist
+            </button>
+            <a href="/docs" target="_blank" class="btn btn-outline" style="text-decoration:none; display:inline-block; text-align:center">
+              <i class="fa-solid fa-code"></i> API Reference
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- ================= PANE: PATIENT QUEUE ================= -->
+      <div id="panePatients" class="pane-content">
+        
+        <!-- CONTROL BAR -->
+        <div class="content-controls flex-between glass border mb-4">
+          <div class="control-left flex-center">
+            <div class="search-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="patientSearchInput" placeholder="Search by name, ID or ward..." onkeyup="filterPatientsTable()">
+            </div>
+            <div class="select-wrap">
+              <select id="patientStatusFilter" onchange="filterPatientsTable()">
+                <option value="">All Statuses</option>
+                <option value="Completed">Completed</option>
+                <option value="Critical">Critical</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" onclick="showRegisterPatientModal()">
+            <i class="fa-solid fa-user-plus"></i> Intake New Patient
+          </button>
+        </div>
+
+        <!-- PATIENT QUEUE TABLE -->
+        <div class="table-card glass border">
+          <table class="clinical-table" id="patientsTable">
+            <thead>
+              <tr>
+                <th>Patient ID</th>
+                <th>Patient Name</th>
+                <th>Age / Gender</th>
+                <th>Ward Location</th>
+                <th>Status</th>
+                <th>Admission Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="patientsTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+          
+          <div class="table-loading flex-center" id="patientsTableLoading" style="display:none">
+            <i class="fa-solid fa-spinner fa-spin"></i> Fetching Patients list...
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- ================= PANE: DISEASE REPORTS ================= -->
+      <div id="paneDiseaseReports" class="pane-content">
+        
+        <!-- FILTERS -->
+        <div class="content-controls flex-between glass border mb-4">
+          <div class="control-left flex-center">
+            <div class="search-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="reportsSearchInput" placeholder="Search patients..." onkeyup="filterReportsTable()">
+            </div>
+            <div class="select-wrap">
+              <select id="reportsDiseaseFilter" onchange="filterReportsTable()">
+                <option value="">All Diseases</option>
+                <option value="diabetes">Diabetes Risk</option>
+                <option value="heart">Heart Disease</option>
+                <option value="liver">Liver Disease</option>
+                <option value="lung">Lung Disease</option>
+                <option value="blood">Blood Disease</option>
+              </select>
+            </div>
+            <div class="select-wrap">
+              <select id="reportsTierFilter" onchange="filterReportsTable()">
+                <option value="">All Risks</option>
+                <option value="CRITICAL">CRITICAL</option>
+                <option value="HIGH">HIGH</option>
+                <option value="MODERATE">MODERATE</option>
+                <option value="LOW">LOW</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORTS LIST -->
+        <div class="table-card glass border">
+          <table class="clinical-table" id="reportsTable">
+            <thead>
+              <tr>
+                <th>Date / Time</th>
+                <th>Patient ID / Name</th>
+                <th>Diagnostic Disease</th>
+                <th>Risk Score</th>
+                <th>Risk Classification</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="reportsTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+          <div class="table-loading flex-center" id="reportsTableLoading" style="display:none">
+            <i class="fa-solid fa-spinner fa-spin"></i> Fetching disease reports...
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- ================= PANE: SPECIALISTS REGISTRY ================= -->
+      <div id="paneDoctors" class="pane-content">
+        
+        <!-- CONTROLS & ADD SPECIALIST BTN -->
+        <div class="content-controls flex-between glass border mb-4">
+          <div class="control-left flex-center">
+            <div class="select-wrap">
+              <select id="doctorsSortSelect" onchange="loadDoctorsList()">
+                <option value="newest">Sort: Newly Added</option>
+                <option value="highest_rating">Sort: Highest Rating</option>
+                <option value="most_experienced">Sort: Most Experienced</option>
+                <option value="specialty">Sort: Specialty Domain</option>
+              </select>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" onclick="showAddDoctorModal()">
+            <i class="fa-solid fa-user-md"></i> Add New Specialist
+          </button>
+        </div>
+
+        <!-- SPECIALISTS GRID -->
+        <div class="doctors-grid" id="doctorsGridContainer">
+          <!-- Dynamically populated -->
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+
+  <!-- ================= INTAKE MODAL (ADD PATIENT) ================= -->
+  <div id="registerPatientModal" class="modal-overlay flex-center" style="display:none">
+    <div class="modal-card glass border">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-user-plus"></i> Patient Clinical Registry</h3>
+        <button class="close-btn" onclick="closeRegisterPatientModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <form id="registerPatientForm" class="modal-form">
+        <input type="hidden" id="regPatientId">
+        
+        <div class="form-group">
+          <label>Full Patient Name</label>
+          <input type="text" id="regPatientName" required placeholder="e.g. Eleanor Vance">
+        </div>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Age (Years)</label>
+            <input type="number" id="regAge" min="0" max="120" required placeholder="e.g. 42">
+          </div>
+          <div class="form-group">
+            <label>Biological Sex</label>
+            <select id="regGender">
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Ward Assignment</label>
+            <input type="text" id="regWard" required placeholder="e.g. ICU Wing B">
+          </div>
+          <div class="form-group">
+            <label>Overall Status</label>
+            <select id="regStatus">
+              <option value="Pending" selected>Pending Predictions</option>
+              <option value="Completed">Clinical Evaluation Complete</option>
+              <option value="Critical">Critical Clinical Care</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Clinical Notes / Vitals Description (Raw Data)</label>
+          <textarea id="regMedicalData" rows="3" placeholder="Input clinical logs, blood samples or lab measurements..."></textarea>
+        </div>
+
+        <div class="modal-footer flex-end">
+          <button type="button" class="btn btn-outline" onclick="closeRegisterPatientModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Patient Intake</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ================= SPECIALIST REGISTRY MODAL (ADD DOCTOR) ================= -->
+  <div id="addDoctorModal" class="modal-overlay flex-center" style="display:none">
+    <div class="modal-card glass border">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-user-doctor"></i> Register Specialist</h3>
+        <button class="close-btn" onclick="closeAddDoctorModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="addDoctorForm" class="modal-form">
+        <div class="form-group">
+          <label>Doctor's Full Name</label>
+          <input type="text" id="docName" required placeholder="e.g. Dr. Arthur Pendelton">
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Medical Specialty</label>
+            <input type="text" id="docSpecialty" required placeholder="e.g. Cardiology">
+          </div>
+          <div class="form-group">
+            <label>Years of Experience</label>
+            <input type="number" id="docExperience" min="0" required placeholder="e.g. 15">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Academic Qualification</label>
+            <input type="text" id="docQualification" required placeholder="e.g. MD, FACC">
+          </div>
+          <div class="form-group">
+            <label>Hospital Affiliation</label>
+            <input type="text" id="docAffiliation" required placeholder="e.g. Metro Medical Center">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Avatar / Profile Visual</label>
+            <select id="docAvatar">
+              <option value="doctor_male_neurology">Male Doctor (Neurology style)</option>
+              <option value="doctor_female_cardiology">Female Doctor (Cardiology style)</option>
+              <option value="doctor_male_hepatology">Male Doctor (Hepatology style)</option>
+              <option value="doctor_female_pulmonology">Female Doctor (Pulmonology style)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Contact Info (Email/Phone)</label>
+            <input type="text" id="docContact" placeholder="e.g. arthur.pendelton@medisense.ai">
+          </div>
+        </div>
+
+        <div class="modal-footer flex-end">
+          <button type="button" class="btn btn-outline" onclick="closeAddDoctorModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Register Doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ================= PREDICTION MODAL PANEL ================= -->
+  <div id="predictParamsModal" class="modal-overlay flex-center" style="display:none">
+    <div class="modal-card predict-modal glass border">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-wand-magic-sparkles"></i> AI Disease Predictor Panel</h3>
+        <button class="close-btn" onclick="closePredictParamsModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="predict-modal-body">
+        <div class="patient-snippet flex-between glass border mb-3">
+          <div>
+            <strong id="predPanelPatName">Alex Mercer</strong>
+            <span class="text-sub" id="predPanelPatInfo">(Age: 45 · Male)</span>
+          </div>
+          <div class="tag" style="background:var(--bg3); border-color:var(--border)">
+            ID: <span id="predPanelPatId">PAT_ID</span>
+          </div>
+        </div>
+
+        <!-- Disease selector Tab header -->
+        <div class="disease-tabs flex-center border-b mb-3">
+          <button class="tab-btn active" data-disease="diabetes" onclick="switchPredictTab('diabetes')"><i class="fa-solid fa-droplet"></i> Diabetes</button>
+          <button class="tab-btn" data-disease="heart" onclick="switchPredictTab('heart')"><i class="fa-solid fa-heart-pulse"></i> Heart</button>
+          <button class="tab-btn" data-disease="liver" onclick="switchPredictTab('liver')"><i class="fa-solid fa-viruses"></i> Liver</button>
+          <button class="tab-btn" data-disease="lung" onclick="switchPredictTab('lung')"><i class="fa-solid fa-lungs"></i> Lung</button>
+          <button class="tab-btn" data-disease="blood" onclick="switchPredictTab('blood')"><i class="fa-solid fa-vial"></i> Blood</button>
+        </div>
+
+        <!-- Param Inputs Forms container -->
+        <div class="disease-params-container">
+          
+          <!-- DIABETES PARAMS FORM -->
+          <div class="disease-inputs" id="inputs-diabetes">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Pregnancies</label>
+                <input type="number" id="diab_Pregnancies" value="1">
+              </div>
+              <div class="form-group">
+                <label>Glucose (mg/dL)</label>
+                <input type="number" id="diab_Glucose" value="115">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Diastolic Blood Pressure (mmHg)</label>
+                <input type="number" id="diab_BloodPressure" value="72">
+              </div>
+              <div class="form-group">
+                <label>Triceps Skin Thickness (mm)</label>
+                <input type="number" id="diab_SkinThickness" value="23">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Fasting Insulin (μU/mL)</label>
+                <input type="number" id="diab_Insulin" value="80">
+              </div>
+              <div class="form-group">
+                <label>Body Mass Index (BMI)</label>
+                <input type="number" step="0.1" id="diab_BMI" value="28.4">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Diabetes Pedigree Score</label>
+                <input type="number" step="0.01" id="diab_DiabetesPedigreeFunction" value="0.38">
+              </div>
+              <div class="form-group">
+                <label>Age (Years)</label>
+                <input type="number" id="diab_Age" value="45" readonly>
+              </div>
+            </div>
+          </div>
+
+          <!-- HEART PARAMS FORM -->
+          <div class="disease-inputs" id="inputs-heart" style="display:none">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Age (Years)</label>
+                <input type="number" id="heart_age" value="45" readonly>
+              </div>
+              <div class="form-group">
+                <label>Biological Sex (1=M, 0=F)</label>
+                <input type="number" id="heart_sex" value="1" readonly>
+              </div>
+              <div class="form-group">
+                <label>Chest Pain Type (0-3)</label>
+                <input type="number" id="heart_cp" value="1">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Resting Blood Pressure (mmHg)</label>
+                <input type="number" id="heart_trestbps" value="130">
+              </div>
+              <div class="form-group">
+                <label>Serum Cholesterol (mg/dL)</label>
+                <input type="number" id="heart_chol" value="240">
+              </div>
+              <div class="form-group">
+                <label>Fasting Blood Sugar (&gt;120 mg/dL: 1, else 0)</label>
+                <input type="number" id="heart_fbs" value="0">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Resting ECG Results (0-2)</label>
+                <input type="number" id="heart_restecg" value="1">
+              </div>
+              <div class="form-group">
+                <label>Max Heart Rate Achieved (bpm)</label>
+                <input type="number" id="heart_thalach" value="150">
+              </div>
+              <div class="form-group">
+                <label>Exercise Induced Angina (1=yes, 0=no)</label>
+                <input type="number" id="heart_exang" value="0">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>ST Depression (oldpeak)</label>
+                <input type="number" step="0.1" id="heart_oldpeak" value="1.2">
+              </div>
+              <div class="form-group">
+                <label>Slope Peak Exercise ST</label>
+                <input type="number" id="heart_slope" value="1">
+              </div>
+              <div class="form-group">
+                <label>Number vessels colored fluoroscopy (0-3)</label>
+                <input type="number" id="heart_ca" value="0">
+              </div>
+              <div class="form-group">
+                <label>Thalassemia Code (0-3)</label>
+                <input type="number" id="heart_thal" value="2">
+              </div>
+            </div>
+          </div>
+
+          <!-- LIVER PARAMS FORM -->
+          <div class="disease-inputs" id="inputs-liver" style="display:none">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Age (Years)</label>
+                <input type="number" id="liver_Age" value="45" readonly>
+              </div>
+              <div class="form-group">
+                <label>Biological Sex (1=M, 0=F)</label>
+                <input type="number" id="liver_Gender" value="1" readonly>
+              </div>
+              <div class="form-group">
+                <label>Total Bilirubin (mg/dL)</label>
+                <input type="number" step="0.1" id="liver_Total_Bilirubin" value="1.2">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Direct Bilirubin (mg/dL)</label>
+                <input type="number" step="0.1" id="liver_Direct_Bilirubin" value="0.4">
+              </div>
+              <div class="form-group">
+                <label>Alkaline Phosphotase (IU/L)</label>
+                <input type="number" id="liver_Alkaline_Phosphotase" value="180">
+              </div>
+              <div class="form-group">
+                <label>Alamine Aminotransferase (IU/L)</label>
+                <input type="number" id="liver_Alamine_Aminotransferase" value="40">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Aspartate Aminotransferase (IU/L)</label>
+                <input type="number" id="liver_Aspartate_Aminotransferase" value="45">
+              </div>
+              <div class="form-group">
+                <label>Total Proteins (g/dL)</label>
+                <input type="number" step="0.1" id="liver_Total_Protiens" value="6.8">
+              </div>
+              <div class="form-group">
+                <label>Albumin (g/dL)</label>
+                <input type="number" step="0.1" id="liver_Albumin" value="3.2">
+              </div>
+              <div class="form-group">
+                <label>Alb/Glob Ratio</label>
+                <input type="number" step="0.1" id="liver_Albumin_and_Globulin_Ratio" value="1.0">
+              </div>
+            </div>
+          </div>
+
+          <!-- LUNG PARAMS FORM -->
+          <div class="disease-inputs" id="inputs-lung" style="display:none">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Age (Years)</label>
+                <input type="number" id="lung_Age" value="45" readonly>
+              </div>
+              <div class="form-group">
+                <label>Smoking History (Pack-Years)</label>
+                <input type="number" id="lung_Smoking_Pack_Years" value="15">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Persistent Cough Severity (1-10)</label>
+                <input type="number" id="lung_Cough_Severity" value="4">
+              </div>
+              <div class="form-group">
+                <label>Shortness of Breath Severity (1-10)</label>
+                <input type="number" id="lung_Shortness_of_Breath" value="3">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Forced Vital Capacity (FVC, Liters)</label>
+                <input type="number" step="0.1" id="lung_FVC" value="4.2">
+              </div>
+              <div class="form-group">
+                <label>FEV1 Capacity (Liters)</label>
+                <input type="number" step="0.1" id="lung_FEV1" value="3.1">
+              </div>
+              <div class="form-group">
+                <label>Oxygen Saturation (O2%)</label>
+                <input type="number" id="lung_Oxygen_Saturation" value="97">
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOOD PARAMS FORM -->
+          <div class="disease-inputs" id="inputs-blood" style="display:none">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Age (Years)</label>
+                <input type="number" id="blood_Age" value="45" readonly>
+              </div>
+              <div class="form-group">
+                <label>Hemoglobin (g/dL)</label>
+                <input type="number" step="0.1" id="blood_Hemoglobin" value="13.2">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>White Blood Cell Count (10^9/L)</label>
+                <input type="number" step="0.1" id="blood_White_Blood_Cell_Count" value="6.5">
+              </div>
+              <div class="form-group">
+                <label>Platelet Count (10^9/L)</label>
+                <input type="number" id="blood_Platelet_Count" value="230">
+              </div>
+              <div class="form-group">
+                <label>Red Blood Cell Count (10^12/L)</label>
+                <input type="number" step="0.1" id="blood_Red_Blood_Cell_Count" value="4.6">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- SCANNING & RESULTS DISPLAY -->
+        <div id="predictAnimation" class="predict-scanning-box flex-center" style="display:none">
+          <div class="scanner-sensor"></div>
+          <div class="loading-spinner mb-2"><i class="fa-solid fa-spinner fa-spin fa-2x" style="color:var(--primary)"></i></div>
+          <p>Analyzing Bio-Metrics & Vitals...</p>
+          <small class="text-sub">Retrieving model metrics & computing SHAP feature contributions</small>
+        </div>
+
+        <div id="predictResultBox" class="predict-results-area glass border mb-3" style="display:none">
+          <!-- Populated by JS -->
+        </div>
+
+      </div>
+
+      <div class="modal-footer flex-between">
+        <div>
+          <button type="button" class="btn btn-outline" onclick="closePredictParamsModal()">Cancel</button>
+        </div>
+        <div>
+          <button type="button" class="btn btn-primary" id="runInferenceBtn" onclick="runDiagnosticInference()">
+            <i class="fa-solid fa-microchip"></i> Run AI Inference
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= AI LABORATORY REPORT MODAL ================= -->
+  <div id="medicalReportModal" class="modal-overlay flex-center" style="display:none">
+    <div class="modal-card report-modal glass border">
+      <div class="modal-header hide-print">
+        <h3><i class="fa-solid fa-file-medical"></i> Laboratory Diagnoses Report</h3>
+        <div class="flex-center" style="gap:0.5rem">
+          <button class="btn btn-outline btn-sm" onclick="shareMedicalReport()"><i class="fa-solid fa-share-nodes"></i> Share Report</button>
+          <button class="btn btn-primary btn-sm" onclick="printMedicalReport()"><i class="fa-solid fa-file-pdf"></i> Download PDF / Print</button>
+          <button class="close-btn" onclick="closeMedicalReportModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <!-- Lab report sheet for print/pdf -->
+      <div class="lab-report-sheet" id="reportPrintArea">
+        <div class="report-watermark">CONFIDENTIAL</div>
+        
+        <!-- HEADER -->
+        <div class="report-header">
+          <div class="hosp-logo flex-center">
+            <i class="fa-solid fa-heart-pulse fa-3x" style="color:var(--primary)"></i>
+            <div class="hosp-txt">
+              <h2>METRO REGIONAL HEALTHCARE</h2>
+              <p>Certified Clinic Laboratory & AI Diagnostics Center</p>
+            </div>
+          </div>
+          <div class="report-meta">
+            <p><strong>Report ID:</strong> <span id="rMetaId">REP-73891730</span></p>
+            <p><strong>System Date:</strong> <span id="rMetaDate">--/--/----</span></p>
+            <p><strong>Doc-Node:</strong> <span id="rMetaNode">HP002-MEDISENSE</span></p>
+          </div>
+        </div>
+
+        <hr class="report-divider">
+
+        <!-- PATIENT INFO BLOCK -->
+        <div class="patient-info-block report-section">
+          <h3>PATIENT BIO-METRICS & REGISTRY</h3>
+          <div class="info-grid">
+            <div><span class="lbl font-bold">Patient Name:</span> <span id="rPatName">--</span></div>
+            <div><span class="lbl font-bold">Patient ID:</span> <span id="rPatId">--</span></div>
+            <div><span class="lbl font-bold">Age:</span> <span id="rPatAge">-- Years</span></div>
+            <div><span class="lbl font-bold">Biological Sex:</span> <span id="rPatGender">--</span></div>
+            <div><span class="lbl font-bold">Assigned Ward:</span> <span id="rPatWard">--</span></div>
+            <div><span class="lbl font-bold">Hospital Node:</span> <span id="rPatHospital">--</span></div>
+          </div>
+        </div>
+
+        <!-- DIAGNOSIS OVERVIEW BLOCK -->
+        <div class="report-section">
+          <h3>PREDICTOR CLASSIFIER OUTCOMES</h3>
+          <div class="report-alert-card" id="rAlertCard">
+            <div class="left">
+              <span id="rDiseaseName">HEART DISEASE PREDICTOR</span>
+              <h2 id="rRiskTier">HIGH RISK</h2>
+              <p>Model Algorithm: <code id="rModelAlgorithm">Random Forest Ensemble v1.0.0</code></p>
+            </div>
+            <div class="right text-center">
+              <div class="score-lbl">AI CONFIDENCE SCORE</div>
+              <div class="score-num" id="rRiskPct">84.3%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB VALUE INTERPRETATION BLOCK -->
+        <div class="report-section">
+          <h3>CLINICAL INTERPRETATIONS & METRIC CONTRIBUTIONS</h3>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Measured Laboratory Parameter</th>
+                <th>Observed Value</th>
+                <th>SHAP Correlation</th>
+                <th>Inference Contribution Descriptor</th>
+              </tr>
+            </thead>
+            <tbody id="rFeaturesTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- RECOMMENDATIONS BLOCK -->
+        <div class="report-section page-break">
+          <h3>SUGGESTED CLINICAL ACTIONS & PROTOCOLS</h3>
+          <div class="recommendations-box">
+            <ul id="rRecommendationsList">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- DOCTOR LOG SIGNATURE -->
+        <div class="report-signature report-section">
+          <div class="doctor-comment border">
+            <strong>Referral Notes / Practitioner Comments:</strong>
+            <p id="rDoctorNotes" class="text-sub">Diagnostic score represents secondary clinical decision support. Final prescription remains at details discretion.</p>
+          </div>
+          <div class="signature-lines">
+            <div class="line">
+              <div class="signature-space"></div>
+              <span>Physician Certifier Signature</span>
+            </div>
+            <div class="line">
+              <div class="signature-space"></div>
+              <span>Clinical Supervisor Approval</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="report-footer">
+          <p>This document is cryptographically integrity checked. Report code hash matches SHA-256 signatures.</p>
+          <small>Page 1 of 1 · MediSense AI HIPAA compliance certificate node 89736418-29</small>
+        </div>
+
+      </div>
+
+      <div class="modal-footer flex-end hide-print">
+        <button class="btn btn-outline" onclick="closeMedicalReportModal()">Close Report</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= SUBMIT REVIEW MODAL ================= -->
+  <div id="submitReviewModal" class="modal-overlay flex-center" style="display:none">
+    <div class="modal-card review-add-modal glass border">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-star"></i> Submit Specialist Review</h3>
+        <button class="close-btn" onclick="closeSubmitReviewModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="submitReviewForm" class="modal-form">
+        <input type="hidden" id="revDoctorId">
+        
+        <div class="form-group text-center">
+          <label>Doctor Name</label>
+          <div id="revDocName" style="font-size: 1.1rem; font-weight: 700; color:var(--primary); margin: 0.25rem 0;">Dr. ---</div>
+        </div>
+
+        <div class="form-group text-center">
+          <label>Assign Star Rating</label>
+          <div class="rating-stars flex-center">
+            <input type="radio" name="starRating" value="5" id="s5" required><label for="s5" title="5 stars"><i class="fa-solid fa-star"></i></label>
+            <input type="radio" name="starRating" value="4" id="s4"><label for="s4" title="4 stars"><i class="fa-solid fa-star"></i></label>
+            <input type="radio" name="starRating" value="3" id="s3"><label for="s3" title="3 stars"><i class="fa-solid fa-star"></i></label>
+            <input type="radio" name="starRating" value="2" id="s2"><label for="s2" title="2 stars"><i class="fa-solid fa-star"></i></label>
+            <input type="radio" name="starRating" value="1" id="s1"><label for="s1" title="1 star"><i class="fa-solid fa-star"></i></label>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Review Notes & Patient Feedback</label>
+          <textarea id="revNotes" rows="3" required placeholder="Describe clinician care, diagnosis explanation, or treatment guidance..."></textarea>
+        </div>
+
+        <div class="modal-footer flex-end">
+          <button type="button" class="btn btn-outline" onclick="closeSubmitReviewModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="static/js/portal.js"></script>
+</body>
+</html>

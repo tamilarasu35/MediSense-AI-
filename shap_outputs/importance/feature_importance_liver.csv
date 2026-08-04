@@ -1,0 +1,11 @@
+Feature,Mean_SHAP,Rank,Clinical_Interpretation
+Direct_Bilirubin,0.045254460216734585,1,Conjugated bilirubin; elevated in cholestasis
+Total_Protiens,0.03805594666316271,2,Low protein reflects impaired hepatic synthetic function
+Albumin,0.03469202976796599,3,Low albumin signals chronic liver disease and malnutrition
+Alamine_Aminotransferase,0.03466775871320661,4,Liver cell damage marker (ALT); elevated in hepatitis/NAFLD
+Aspartate_Aminotransferase,0.03460989370174235,5,AST elevation signals hepatocellular damage
+Alkaline_Phosphotase,0.03088863257537247,6,Elevated in liver and bone disease; biliary obstruction marker
+Total_Bilirubin,0.02577137682368304,7,Indicates liver processing impairment and biliary obstruction
+Age,0.024078729495551662,8,Older age increases cumulative metabolic risk
+Albumin_and_Globulin_Ratio,0.01835067852660382,9,Reversed ratio (A/G < 1) indicates liver/kidney disease
+Gender,0.0071334797367674065,10,Biological sex; males have higher hepatitis B/C susceptibility

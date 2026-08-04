@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}SHAP Explainability — MediSense AI{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>🔬 SHAP Explainability Layer</h1>
+  <p>4 plot types per disease · Global feature importance · Highest-risk patient explained · Interactive force plots</p>
+</section>
+
+{% for disease in ['diabetes','heart','liver'] %}
+{% set p = plots[disease] %}
+<section class="section shap-section" id="{{ disease }}">
+  <div class="shap-header" style="--accent: {{ meta[disease].color }}">
+    <span>{{ meta[disease].icon }}</span>
+    <h2>{{ disease|capitalize }}</h2>
+  </div>
+
+  {% if not p.summary and not p.waterfall %}
+  <div class="shap-pending">
+    ⏳ SHAP plots not yet generated for <strong>{{ disease }}</strong>.<br/>
+    Run <code>python run_phase3.py</code> then refresh.
+  </div>
+  {% else %}
+
+  <!-- Plot tabs -->
+  <div class="tab-container" id="tabs-{{ disease }}">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showTab('{{ disease }}','beeswarm',this)">🐝 Beeswarm</button>
+      <button class="tab-btn" onclick="showTab('{{ disease }}','waterfall',this)">🌊 Waterfall</button>
+      <button class="tab-btn" onclick="showTab('{{ disease }}','dependence',this)">📈 Dependence</button>
+      {% if p.force_html %}<button class="tab-btn" onclick="openForce('{{ disease }}')">⚡ Force Plot</button>{% endif %}
+    </div>
+
+    <div class="tab-panel active" id="{{ disease }}-beeswarm">
+      {% if p.summary %}
+      <img src="data:image/png;base64,{{ p.summary }}" alt="SHAP Beeswarm {{ disease }}" class="shap-img"/>
+      <p class="plot-caption">Beeswarm: Each dot = one patient. X-axis = SHAP impact. Red → high feature value, Blue → low.</p>
+      {% else %}<div class="shap-pending">Plot not available yet.</div>{% endif %}
+    </div>
+
+    <div class="tab-panel" id="{{ disease }}-waterfall">
+      {% if p.waterfall %}
+      <img src="data:image/png;base64,{{ p.waterfall }}" alt="SHAP Waterfall {{ disease }}" class="shap-img"/>
+      <p class="plot-caption">Waterfall: Highest-risk patient in test set. Red bars ↑ risk, Blue bars ↓ risk.</p>
+      {% else %}<div class="shap-pending">Plot not available yet.</div>{% endif %}
+    </div>
+
+    <div class="tab-panel" id="{{ disease }}-dependence">
+      {% if p.dependence %}
+      <img src="data:image/png;base64,{{ p.dependence }}" alt="SHAP Dependence {{ disease }}" class="shap-img"/>
+      <p class="plot-caption">Dependence: X = #1 feature value, Y = SHAP impact. Colour = most interacting feature.</p>
+      {% else %}<div class="shap-pending">Plot not available yet.</div>{% endif %}
+    </div>
+  </div>
+
+  <!-- Feature Importance Table -->
+  {% if p.importance %}
+  <div class="importance-wrap">
+    <h4>📋 Feature Importance Ranking (Mean |SHAP|)</h4>
+    <table class="imp-table">
+      <thead>
+        <tr><th>Rank</th><th>Feature</th><th>Mean |SHAP|</th><th>Clinical Interpretation</th></tr>
+      </thead>
+      <tbody>
+        {% for row in p.importance %}
+        <tr>
+          <td><span class="rank-badge rank-{{ row.Rank }}">{{ row.Rank }}</span></td>
+          <td><strong>{{ row.Feature }}</strong></td>
+          <td>
+            <div class="imp-bar-wrap">
+              <div class="imp-bar" style="width:{{ [row.Mean_SHAP * 300, 100]|min }}%"></div>
+              <span>{{ "%.4f"|format(row.Mean_SHAP) }}</span>
+            </div>
+          </td>
+          <td class="interp-cell">{{ row.Clinical_Interpretation }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showTab(disease, name, btn){
+  document.querySelectorAll('#tabs-'+disease+' .tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#tabs-'+disease+' .tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(disease+'-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+function openForce(disease){
+  window.open('/shap/force/'+disease, '_blank');
+}
+</script>
+{% endblock %}

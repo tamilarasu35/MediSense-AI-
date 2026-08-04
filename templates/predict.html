@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}Live Prediction — MediSense AI{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>🩺 Live Patient Prediction</h1>
+  <p>Enter patient vitals below for real-time disease risk assessment with SHAP explanation</p>
+</section>
+
+<div class="predict-layout">
+  <!-- Left: Form -->
+  <div class="predict-form-wrap">
+    <form method="POST" action="/predict" id="predictForm">
+      <!-- Disease selector -->
+      <div class="disease-selector">
+        {% for d in ['diabetes','heart','liver'] %}
+        <label class="ds-option {% if d == (disease or 'diabetes') %}selected{% endif %}"
+               style="--c: {{ meta[d].color }}">
+          <input type="radio" name="disease" value="{{ d }}"
+                 {% if d == (disease or 'diabetes') %}checked{% endif %}
+                 onchange="switchDisease('{{ d }}')"/>
+          <span>{{ meta[d].icon }}</span>
+          <span>{{ d|capitalize }}</span>
+        </label>
+        {% endfor %}
+      </div>
+
+      <!-- Feature inputs — shown per disease via JS -->
+      {% for d, dmeta in meta.items() %}
+      <div class="feature-grid" id="fields-{{ d }}"
+           style="display: {% if d==(disease or 'diabetes') %}grid{% else %}none{% endif %}">
+        {% for feat in dmeta.features %}
+        <div class="field-group">
+          <label for="{{ d }}_{{ feat }}">
+            {{ feat }}
+            {% if dmeta.units[feat] %}<span class="unit-tag">{{ dmeta.units[feat] }}</span>{% endif %}
+          </label>
+          <input type="number" step="any"
+                 id="{{ d }}_{{ feat }}"
+                 name="{{ feat }}"
+                 value="{{ patient.get(feat, dmeta.defaults[feat]) if (patient and disease==d) else dmeta.defaults[feat] }}"
+                 class="field-input"/>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+
+      <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+        <span id="btnText">⚡ Analyse Patient</span>
+        <span id="btnSpinner" style="display:none">⏳ Computing SHAP…</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Right: Result -->
+  <div class="predict-result-wrap">
+    {% if result %}
+      {% if result.get('error') %}
+      <div class="result-error">
+        <h3>⚠️ Error</h3>
+        <pre>{{ result.error }}</pre>
+      </div>
+      {% else %}
+      <!-- Risk gauge -->
+      <div class="risk-card tier-{{ result.risk_tier|lower }}" id="riskCard">
+        <div class="risk-tier-label">{{ result.risk_tier }} RISK</div>
+        <div class="risk-score-big">{{ "%.1f"|format(result.risk_score * 100) }}<span>%</span></div>
+        <div class="risk-desc">
+          {% if result.risk_tier == 'LOW' %}Low likelihood — routine monitoring recommended{% endif %}
+          {% if result.risk_tier == 'MODERATE' %}Moderate risk — follow-up investigation advised{% endif %}
+          {% if result.risk_tier == 'HIGH' %}High risk — clinical intervention recommended{% endif %}
+          {% if result.risk_tier == 'CRITICAL' %}Critical risk — immediate clinical attention required{% endif %}
+        </div>
+        <!-- Progress bar -->
+        <div class="risk-bar-track">
+          <div class="risk-bar-fill" style="width:{{ result.risk_score * 100 }}%"></div>
+        </div>
+      </div>
+
+      <!-- Top feature explanations -->
+      <div class="features-explain">
+        <h4>🔍 Why this prediction?</h4>
+        {% for f in result.top_features %}
+        <div class="feat-card {{ 'feat-up' if f.shap_value > 0 else 'feat-down' }}">
+          <div class="feat-name">{{ f.feature }}
+            <span class="feat-val">{{ "%.2f"|format(f.value) }}{{ ' '+f.unit if f.unit else '' }}</span>
+          </div>
+          <div class="feat-sentence">{{ f.sentence }}</div>
+          <div class="feat-bar-wrap">
+            <div class="feat-bar" style="width:{{ [f.shap_value|abs * 200, 100]|min }}%"></div>
+            <span class="feat-shap {{ 'shap-pos' if f.shap_value > 0 else 'shap-neg' }}">
+              {{ '+' if f.shap_value > 0 else '' }}{{ "%.4f"|format(f.shap_value) }}
+            </span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- SHAP waterfall -->
+      {% if result.shap_waterfall_plot %}
+      <div class="shap-inline-wrap">
+        <h4>📊 SHAP Waterfall</h4>
+        <img src="data:image/png;base64,{{ result.shap_waterfall_plot }}"
+             alt="SHAP Waterfall" class="shap-inline-img"/>
+      </div>
+      {% endif %}
+      {% endif %}
+    {% else %}
+    <div class="result-placeholder">
+      <div class="placeholder-icon">🩺</div>
+      <h3>Enter patient data and click<br/><em>Analyse Patient</em></h3>
+      <p>You'll receive the risk score, clinical tier, feature-by-feature explanation and a SHAP waterfall chart.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const META = {{ meta | tojson }};
+
+function switchDisease(d){
+  document.querySelectorAll('.feature-grid').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.ds-option').forEach(el=>el.classList.remove('selected'));
+  document.getElementById('fields-'+d).style.display='grid';
+  document.querySelector(`input[value="${d}"]`).parentElement.classList.add('selected');
+}
+
+document.getElementById('predictForm').addEventListener('submit',()=>{
+  document.getElementById('btnText').style.display='none';
+  document.getElementById('btnSpinner').style.display='inline';
+  document.getElementById('submitBtn').disabled=true;
+});
+
+// Animate risk bar on load
+document.addEventListener('DOMContentLoaded',()=>{
+  const bar = document.querySelector('.risk-bar-fill');
+  if(bar){
+    const w = bar.style.width;
+    bar.style.width='0';
+    setTimeout(()=>{ bar.style.width=w; }, 200);
+  }
+});
+</script>
+{% endblock %}

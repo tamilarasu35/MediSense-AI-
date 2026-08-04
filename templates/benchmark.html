@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Benchmark Leaderboard — MediSense AI{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>📊 Model Benchmark Leaderboard</h1>
+  <p>6 algorithms × 3 diseases. Evaluated on AUC-ROC, F1, Recall, MCC. Best model highlighted.</p>
+</section>
+
+{% for disease in ['diabetes','heart','liver'] %}
+<section class="section bench-section" id="{{ disease }}">
+  <div class="bench-header" style="--accent: {{ meta[disease].color }}">
+    <span>{{ meta[disease].icon }}</span>
+    <h2>{{ disease|capitalize }}</h2>
+    <span class="bench-desc">{{ meta[disease].desc }}</span>
+  </div>
+
+  <div class="bench-body">
+    <!-- table -->
+    <div class="table-wrap">
+      <table class="bench-table">
+        <thead>
+          <tr>
+            <th>Algorithm</th><th>Accuracy</th><th>AUC-ROC</th>
+            <th>Precision</th><th>Recall</th><th>F1</th><th>MCC</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in tables.get(disease, []) %}
+          <tr class="{% if loop.first %}best-row{% endif %}">
+            <td><span class="algo-name {% if loop.first %}algo-best{% endif %}">
+              {% if loop.first %}🏆 {% endif %}{{ row.Algorithm }}
+            </span></td>
+            <td>{{ "%.4f"|format(row.Accuracy) }}</td>
+            <td><span class="auc-chip">{{ "%.4f"|format(row.AUC_ROC) }}</span></td>
+            <td>{{ "%.4f"|format(row.Precision) }}</td>
+            <td>{{ "%.4f"|format(row.Recall) }}</td>
+            <td>{{ "%.4f"|format(row.F1) }}</td>
+            <td>{{ "%.4f"|format(row.MCC) }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="7" class="empty-row">No benchmark data yet. Run run_phase2.py</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ROC plot -->
+    {% if roc_plots.get(disease) %}
+    <div class="roc-wrap">
+      <h4>ROC Curves</h4>
+      <img src="data:image/png;base64,{{ roc_plots[disease] }}"
+           alt="ROC Curves {{ disease }}" class="roc-img"/>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

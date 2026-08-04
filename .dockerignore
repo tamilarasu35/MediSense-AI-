@@ -1,0 +1,11 @@
+# MediSense AI — Docker Ignore
+.venv/
+.git/
+__pycache__/
+*.pyc
+notebooks/
+.streamlit/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+medisense_dev.db

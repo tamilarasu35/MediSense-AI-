@@ -1,0 +1,23 @@
+artifact_path: file:E:/TAMIL PROJECT/Medisence Ai/mlruns/1/models/m-b0f5a07787ca475ab8185c20cb50687c/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.13.7
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.8.0
+    skops_trusted_types: null
+mlflow_version: 3.15.0
+model_id: m-b0f5a07787ca475ab8185c20cb50687c
+model_size_bytes: 11899
+model_uuid: m-b0f5a07787ca475ab8185c20cb50687c
+prompts: null
+run_id: d3b92de827074350ae5c1b0933182eb4
+utc_time_created: '2026-08-01 09:24:22.957838'

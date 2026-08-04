@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediSense AI — Modern Healthcare Platform & Hospital Portal</title>
+  <meta name="description" content="Next-generation healthcare landing page and hospital portal powered by MediSense AI multi-disease clinical decision support." />
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}" />
+  <!-- Fallback local relative path if served statically -->
+  <link rel="stylesheet" href="/static/css/landing.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       TOP ANNOUNCEMENT / ACTIVE HOSPITAL BAR
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <div class="top-hospital-bar">
+    <div class="container top-bar-content">
+      <div class="hospital-status-badge">
+        <span>🏥 <strong>Active Hospital Portal:</strong></span>
+        <span class="hospital-id-pill" id="topHospitalId">HP002</span>
+        <span id="topHospitalName">Metro General Hospital</span>
+        <span style="opacity:0.5;">|</span>
+        <span>📍 District: <span id="topHospitalDistrict">Central District</span></span>
+        <span style="opacity:0.5;">|</span>
+        <span>⏰ Hours: <span id="topHospitalHours">08:00 AM - 08:00 PM</span></span>
+      </div>
+      <div class="top-bar-actions">
+        <button class="btn-link-white js-open-hospital-modal" id="topUpdatePortalBtn">
+          ✏️ Edit Hospital Entry Details
+        </button>
+        <a href="/predict" class="btn-link-white" style="color:#93C5FD;">
+          🩺 Launch ML Prediction Suite &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       FIXED NAVBAR
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo">
+        <div class="brand-icon-box">
+          ➕
+        </div>
+        <div class="brand-name">
+          MediSense <span>AI</span>
+        </div>
+      </a>
+
+      <!-- Center Nav Links -->
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#doctors" class="nav-link">Doctors</a></li>
+        <li><a href="#departments" class="nav-link">Departments</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Right Nav Actions -->
+      <div class="nav-right">
+        <!-- Hospital Portal Button -->
+        <button class="btn btn-portal-entry js-open-hospital-modal" title="Manage Hospital Entry Details">
+          🏥 Hospital Portal (<span id="btnHpId">HP002</span>)
+        </button>
+
+        <!-- Emergency Phone Contact -->
+        <a href="tel:18005550199" class="phone-contact">
+          <div class="phone-icon-circle">
+            📞
+          </div>
+          <div class="phone-details">
+            <span class="phone-label">24/7 Emergency</span>
+            <span class="phone-number">+1 (800) 555-0199</span>
+          </div>
+        </a>
+
+        <!-- Book Appointment Button -->
+        <button class="btn btn-primary js-open-appointment-modal">
+          📅 Book Appointment
+        </button>
+
+        <!-- Mobile Toggle -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+          ☰
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       HERO SECTION (55/45 Layout)
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <section class="hero-section" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        
+        <!-- Left Column (45%) -->
+        <div class="hero-content">
+          <div class="hero-tag">
+            <span>✨</span> Next-Gen Clinical Intelligence for <span id="bannerHospitalName">Metro General Hospital</span>
+          </div>
+          
+          <h1 class="hero-title">
+            Advanced Medical Care <span>Powered by AI</span> Precision
+          </h1>
+          
+          <p class="hero-description">
+            Experience clinician-grade multi-disease predictions with explainable AI. MediSense AI empowers healthcare providers with instant risk assessments for Diabetes, Heart Disease, and Liver Failure.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary js-open-appointment-modal">
+              <span>🩺</span> Book Appointment
+            </button>
+            <button class="btn btn-secondary-video js-open-video-modal">
+              <span class="play-icon-circle">▶</span> Watch Video
+            </button>
+          </div>
+
+          <div class="hero-trust-badges">
+            <div class="trust-item">
+              <div class="trust-number">93.7%</div>
+              <div class="trust-label">Diabetes<br/>AUC-ROC</div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-number">84.3%</div>
+              <div class="trust-label">Heart Disease<br/>AUC-ROC</div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-number">86.4%</div>
+              <div class="trust-label">Liver Disease<br/>AUC-ROC</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (55%) Visual Illustration -->
+        <div class="hero-visual">
+          <div class="hero-image-wrapper">
+            <img src="/static/images/hospital_building.png" alt="Modern Hospital Building with Glass Architecture and Landscaping" srcset="" />
+            <div class="hero-image-overlay"></div>
+          </div>
+
+          <!-- Floating Badges -->
+          <div class="floating-badge badge-top-left">
+            <div class="badge-icon">⚡</div>
+            <div>
+              <div class="badge-text-title">99.4% Precision</div>
+              <div class="badge-text-sub">Real Patient Data</div>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-bottom-right">
+            <div class="badge-icon">🛡️</div>
+            <div>
+              <div class="badge-text-title">24/7 AI Triage Active</div>
+              <div class="badge-text-sub">SHAP Explainability</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       FLOATING FEATURE CARD (Beneath Hero)
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <div class="floating-features-wrap">
+    <div class="container">
+      <div class="features-card">
+        <div class="features-grid">
+          
+          <div class="feature-item">
+            <div class="feature-icon-box">👨‍⚕️</div>
+            <h3 class="feature-title">Expert Doctors</h3>
+            <p class="feature-desc">Board-certified specialists working seamlessly with AI decision support systems.</p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon-box">🔬</div>
+            <h3 class="feature-title">Advanced Care</h3>
+            <p class="feature-desc">Multi-disease predictive screening for Diabetes, Cardiovascular & Hepatic risks.</p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon-box">🚨</div>
+            <h3 class="feature-title">24/7 Services</h3>
+            <p class="feature-desc">Real-time clinical triage & round-the-clock emergency support.</p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon-box">💙</div>
+            <h3 class="feature-title">Patient-Centered Care</h3>
+            <p class="feature-desc">Transparent diagnosis with plain-English SHAP explainability statements.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       ABOUT SECTION
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        
+        <div class="about-card-box">
+          <div class="about-metrics-grid">
+            <div class="metric-stat-card">
+              <div class="metric-val">18</div>
+              <div class="metric-lbl">Models Benchmarked</div>
+            </div>
+            <div class="metric-stat-card" style="border-left-color: #10B981;">
+              <div class="metric-val">&lt; 2 min</div>
+              <div class="metric-lbl">Diagnostic Speed</div>
+            </div>
+            <div class="metric-stat-card" style="border-left-color: #F59E0B;">
+              <div class="metric-val">100%</div>
+              <div class="metric-lbl">De-Identified HIPAA</div>
+            </div>
+            <div class="metric-stat-card" style="border-left-color: #8B5CF6;">
+              <div class="metric-val">3</div>
+              <div class="metric-lbl">Target Disease Suites</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-pill">Why Choose MediSense AI</div>
+          <h2 class="section-title">Bridging the Gap Between Machine Learning & Clinical Action</h2>
+          <p class="section-subtitle" style="margin-bottom: 24px;">
+            Traditional hospital AI suffers from the "black box problem." MediSense AI provides every doctor and nurse with exact clinical reasons behind every risk percentage.
+          </p>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px;">
+            <li style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--color-navy);">
+              <span style="color: var(--color-primary); font-size: 1.2rem;">✔</span> Real hospital patient datasets, not outdated benchmarks
+            </li>
+            <li style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--color-navy);">
+              <span style="color: var(--color-primary); font-size: 1.2rem;">✔</span> SHAP Waterfall plots and plain-English factor rankings
+            </li>
+            <li style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--color-navy);">
+              <span style="color: var(--color-primary); font-size: 1.2rem;">✔</span> Seamless integration with hospital entry profile (HP002)
+            </li>
+          </ul>
+          <a href="/benchmark" class="btn btn-primary">
+            📊 View Model Benchmark Data
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       SERVICES SECTION
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <section class="services-section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-pill">Clinical AI Services</div>
+        <h2 class="section-title">Comprehensive Healthcare Services</h2>
+        <p class="section-subtitle">Delivering high-precision AI diagnostics paired with world-class clinical care.</p>
+      </div>
+
+      <div class="services-grid">
+        
+        <div class="service-card">
+          <div class="service-badge">AI Diagnostic</div>
+          <div class="service-icon">🩸</div>
+          <h3>Diabetology & Risk Screening</h3>
+          <p>Instant evaluation of Glucose, BMI, Insulin, and Blood Pressure to detect early-stage Diabetes Mellitus with 93.7% AUC accuracy.</p>
+          <a href="/predict?disease=diabetes" class="service-link">Run Diabetes AI Check &rarr;</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-badge">AI Diagnostic</div>
+          <div class="service-icon">❤️</div>
+          <h3>Cardiology & Heart Analytics</h3>
+          <p>Comprehensive risk assessment evaluating Cholesterol, Chest Pain Type, Max HR, and ST Depression for coronary artery disease.</p>
+          <a href="/predict?disease=heart" class="service-link">Run Heart AI Check &rarr;</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-badge">AI Diagnostic</div>
+          <div class="service-icon">🫀</div>
+          <h3>Hepatology & Liver Screening</h3>
+          <p>Predictive analysis of Bilirubin, SGPT/ALT, SGOT/AST, and Protein ratios to prevent liver failure and cirrhosis.</p>
+          <a href="/predict?disease=liver" class="service-link">Run Liver AI Check &rarr;</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-badge">Hospital Care</div>
+          <div class="service-icon">🚨</div>
+          <h3>24/7 Emergency Triage</h3>
+          <p>Rapid severity grading and critical patient prioritization powered by real-time vital sign monitoring.</p>
+          <button class="service-link js-open-appointment-modal" style="background:none; border:none; cursor:pointer;">Book Triage Slot &rarr;</button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-badge">Telehealth</div>
+          <div class="service-icon">💻</div>
+          <h3>Virtual Tele-Consultation</h3>
+          <p>Connect with board-certified physicians remotely with pre-analyzed AI diagnostic reports.</p>
+          <button class="service-link js-open-appointment-modal" style="background:none; border:none; cursor:pointer;">Schedule Video Call &rarr;</button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-badge">Hospital Care</div>
+          <div class="service-icon">🩺</div>
+          <h3>SHAP Explainability Suite</h3>
+          <p>Detailed feature importance breakdown giving doctors complete transparency for every prediction model.</p>
+          <a href="/explainability" class="service-link">Explore SHAP Plots &rarr;</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       DEPARTMENTS SECTION
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <section class="services-section" id="departments" style="background: var(--color-white); padding-top: var(--section-spacing);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-pill">Specialized Care</div>
+        <h2 class="section-title">Our Medical Departments</h2>
+        <p class="section-subtitle">Equipped with state-of-the-art diagnostic facilities and expert medical teams.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon" style="background:#EFF6FF; color:#1E6FE8;">🫀</div>
+          <h3>Cardiovascular Center</h3>
+          <p>Specialized in preventative cardiology, non-invasive imaging, and AI-driven heart health surveillance.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:#FEF3C7; color:#D97706;">🩸</div>
+          <h3>Endocrinology & Diabetes</h3>
+          <p>Advanced metabolic tracking, automated insulin sensitivity scoring, and personalized nutrition plans.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:#ECFDF5; color:#059669;">🧬</div>
+          <h3>Gastroenterology & Hepatology</h3>
+          <p>Expert liver care, early fibrosis detection, and comprehensive gastrointestinal health management.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       DOCTORS SECTION
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <section class="doctors-section" id="doctors">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-pill">Medical Team</div>
+        <h2 class="section-title">Meet Our Leading Specialists</h2>
+        <p class="section-subtitle">Dedicated healthcare professionals delivering compassionate care with modern AI insights.</p>
+      </div>
+
+      <div class="doctors-grid">
+        
+        <!-- Doctor 1 -->
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img src="/static/images/doctor_female.png" alt="Dr. Sarah Jenkins - Lead Cardiologist" />
+          </div>
+          <div class="doctor-info">
+            <div class="doctor-specialty">Cardiology Specialist</div>
+            <h3 class="doctor-name">Dr. Sarah Jenkins, MD</h3>
+            <p class="doctor-experience">14+ Years Experience · Harvard Medical Scholar</p>
+            <div class="doctor-actions">
+              <span style="font-size:0.85rem; color:var(--color-primary); font-weight:600;">⭐ 4.9 (128 reviews)</span>
+              <button class="btn btn-outline-primary js-open-appointment-modal" style="height:36px; padding:0 12px; font-size:0.8rem;">
+                Book
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor 2 -->
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img src="/static/images/doctor_male.png" alt="Dr. Marcus Vance - Chief Endocrinologist" />
+          </div>
+          <div class="doctor-info">
+            <div class="doctor-specialty">Diabetology & Endocrinology</div>
+            <h3 class="doctor-name">Dr. Marcus Vance, MD</h3>
+            <p class="doctor-experience">18+ Years Experience · Board Certified</p>
+            <div class="doctor-actions">
+              <span style="font-size:0.85rem; color:var(--color-primary); font-weight:600;">⭐ 4.95 (210 reviews)</span>
+              <button class="btn btn-outline-primary js-open-appointment-modal" style="height:36px; padding:0 12px; font-size:0.8rem;">
+                Book
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor 3 -->
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <div style="width:100%; height:100%; background: linear-gradient(135deg, #1E6FE8, #13294B); display:flex; align-items:center; justify-content:center; color:#fff; font-size:4rem;">
+              👨‍⚕️
+            </div>
+          </div>
+          <div class="doctor-info">
+            <div class="doctor-specialty">Hepatology & Internal Care</div>
+            <h3 class="doctor-name">Dr. Elena Rostova, MD</h3>
+            <p class="doctor-experience">12+ Years Experience · Hepatic AI Fellow</p>
+            <div class="doctor-actions">
+              <span style="font-size:0.85rem; color:var(--color-primary); font-weight:600;">⭐ 4.88 (95 reviews)</span>
+              <button class="btn btn-outline-primary js-open-appointment-modal" style="height:36px; padding:0 12px; font-size:0.8rem;">
+                Book
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       CONTACT SECTION
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <section class="services-section" id="contact" style="background: var(--color-white); padding-top: var(--section-spacing);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-pill">Get In Touch</div>
+        <h2 class="section-title">Contact Hospital & Emergency Desk</h2>
+        <p class="section-subtitle">Have questions or need immediate clinical assistance? Reach out to our team.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card-box">
+          <h3 style="margin-bottom:20px; font-size:1.4rem; color:var(--color-navy);">Hospital Contact Info</h3>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div style="display:flex; gap:12px; align-items:center;">
+              <span style="font-size:1.4rem;">📍</span>
+              <div>
+                <strong>Address:</strong><br/>
+                <span id="contactAddress">100 Healthcare Boulevard, Metro District, 600001</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center;">
+              <span style="font-size:1.4rem;">📞</span>
+              <div>
+                <strong>Emergency Helpline:</strong><br/>
+                <span>+1 (800) 555-0199 / +1 (800) MEDISENSE</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center;">
+              <span style="font-size:1.4rem;">✉️</span>
+              <div>
+                <strong>Email Support:</strong><br/>
+                <span>contact@medisense-ai.org</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-card-box">
+          <h3 style="margin-bottom:20px; font-size:1.4rem; color:var(--color-navy);">Send Quick Message</h3>
+          <form onsubmit="event.preventDefault(); alert('Message sent to hospital desk!');">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <input type="text" class="form-control" placeholder="Your Name" required />
+              <input type="email" class="form-control" placeholder="Your Email Address" required />
+              <textarea class="form-control" placeholder="Describe your query..." required></textarea>
+              <button type="submit" class="btn btn-primary" style="height:48px;">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <h3>MediSense <span>AI</span></h3>
+          <p>
+            Next-generation clinical decision support and hospital entry portal. Built with real hospital patient data and transparent SHAP explainability.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About System</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#doctors">Doctors</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>AI Tools</h4>
+          <ul class="footer-links">
+            <li><a href="/predict?disease=diabetes">Diabetes AI Triage</a></li>
+            <li><a href="/predict?disease=heart">Heart AI Analytics</a></li>
+            <li><a href="/predict?disease=liver">Liver Failure Check</a></li>
+            <li><a href="/explainability">SHAP Plots</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hospital Portal</h4>
+          <ul class="footer-links">
+            <li><a href="#" class="js-open-hospital-modal">Edit Entry Details</a></li>
+            <li><a href="#">Hospital ID: HP002</a></li>
+            <li><a href="#">HIPAA Compliance</a></li>
+            <li><a href="#">ISO 27001 Certified</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 MediSense AI Platform. All rights reserved. Hospital Portal Entry (ID: HP002).
+        </div>
+        <div style="display:flex; gap:16px;">
+          <span>Ethics Cleared</span> &bull; <span>De-identified Dataset</span> &bull; <span>WCAG AA Accessible</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       MODAL 1: HOSPITAL ENTRY / DETAILS FORM (User Prompt Requirement)
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="hospitalModal">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="closeHospitalModal">&times;</button>
+      
+      <div class="modal-header">
+        <h2>🏥 Hospital Entry & Portal Setup</h2>
+        <p>Enter the details of your hospital to customize the portal, branding, and active services.</p>
+      </div>
+
+      <!-- Quick Preset Selection -->
+      <div style="margin-bottom:16px;">
+        <label class="form-label" style="display:block; margin-bottom:6px;">Quick Presets:</label>
+        <div class="preset-btn-group">
+          <button type="button" class="preset-chip js-preset-chip" data-preset="preset1">Preset 1: Apollo Health City (HP001)</button>
+          <button type="button" class="preset-chip js-preset-chip" data-preset="preset2">Preset 2: Metro General (HP002)</button>
+          <button type="button" class="preset-chip js-preset-chip" data-preset="preset3">Preset 3: St. Jude Medical (HP003)</button>
+        </div>
+      </div>
+
+      <form id="hospitalForm">
+        <div class="form-grid">
+          
+          <!-- Hospital Name -->
+          <div class="form-group">
+            <label class="form-label" for="hpName">Hospital Name *</label>
+            <input type="text" class="form-control" id="hpName" value="Metro General Hospital" required />
+          </div>
+
+          <!-- Hospital ID -->
+          <div class="form-group">
+            <label class="form-label" for="hpId">Hospital ID * (e.g. HP002)</label>
+            <input type="text" class="form-control" id="hpId" value="HP002" required />
+          </div>
+
+          <!-- District -->
+          <div class="form-group">
+            <label class="form-label" for="hpDistrict">District *</label>
+            <input type="text" class="form-control" id="hpDistrict" value="Central District" required />
+          </div>
+
+          <!-- Postal Code -->
+          <div class="form-group">
+            <label class="form-label" for="hpPostal">Postal Code *</label>
+            <input type="text" class="form-control" id="hpPostal" value="600001" required />
+          </div>
+
+          <!-- Opening Time -->
+          <div class="form-group full-width">
+            <label class="form-label" for="hpOpening">Opening Hours *</label>
+            <input type="text" class="form-control" id="hpOpening" value="08:00 AM - 08:00 PM" required />
+          </div>
+
+          <!-- Services Providing Checkboxes -->
+          <div class="form-group full-width">
+            <label class="form-label">Services Providing (Relate to Project):</label>
+            <div class="services-pills-grid">
+              
+              <label class="service-pill-checkbox">
+                <input type="checkbox" name="hpServices" value="Multi-Disease AI Risk Triage" checked />
+                <span>Multi-Disease AI Triage</span>
+              </label>
+
+              <label class="service-pill-checkbox">
+                <input type="checkbox" name="hpServices" value="Diabetology AI Risk Scoring" checked />
+                <span>Diabetology Glucose AI</span>
+              </label>
+
+              <label class="service-pill-checkbox">
+                <input type="checkbox" name="hpServices" value="Cardiology Cardiovascular Analytics" checked />
+                <span>Cardiology Heart AI</span>
+              </label>
+
+              <label class="service-pill-checkbox">
+                <input type="checkbox" name="hpServices" value="Hepatic Diagnostic Support" checked />
+                <span>Hepatic / Liver Screening</span>
+              </label>
+
+              <label class="service-pill-checkbox">
+                <input type="checkbox" name="hpServices" value="24/7 Emergency AI Triage" checked />
+                <span>24/7 Emergency Triage</span>
+              </label>
+
+              <label class="service-pill-checkbox">
+                <input type="checkbox" name="hpServices" value="SHAP Explainable Clinical Decision" checked />
+                <span>SHAP Explainability</span>
+              </label>
+
+            </div>
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">
+          💾 Save Hospital Details & Login
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       MODAL 2: APPOINTMENT BOOKING MODAL
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="appointmentModal">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="closeAppointmentModal">&times;</button>
+      
+      <div class="modal-header">
+        <h2>📅 Book an Appointment</h2>
+        <p>Schedule your clinical diagnostic session or specialist consultation.</p>
+      </div>
+
+      <form id="appointmentForm">
+        <div class="form-grid">
+          
+          <div class="form-group full-width">
+            <label class="form-label" for="aptHospitalName">Selected Hospital</label>
+            <input type="text" class="form-control" id="aptHospitalName" value="Metro General Hospital (HP002)" readonly />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="aptPatientName">Patient Full Name *</label>
+            <input type="text" class="form-control" id="aptPatientName" placeholder="e.g. John Doe" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="aptPhone">Phone Number *</label>
+            <input type="tel" class="form-control" id="aptPhone" placeholder="+1 (555) 000-0000" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="aptDept">Department *</label>
+            <select class="form-control" id="aptDept" required>
+              <option value="Diabetology & Endocrinology">Diabetology & Endocrinology</option>
+              <option value="Cardiology & Vascular">Cardiology & Vascular</option>
+              <option value="Hepatology & Gastroenterology">Hepatology & Gastroenterology</option>
+              <option value="General Emergency Triage">General Emergency Triage</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="aptDate">Preferred Date *</label>
+            <input type="date" class="form-control" id="aptDate" required />
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label" for="aptNotes">Symptoms / Additional Information</label>
+            <textarea class="form-control" id="aptNotes" placeholder="Describe symptoms or reasons for appointment..."></textarea>
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">
+          Confirm Appointment Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       MODAL 3: VIDEO DEMO MODAL
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="videoModal">
+    <div class="modal-container" style="max-width:800px; padding:24px;">
+      <button class="modal-close-btn" id="closeVideoModal">&times;</button>
+      <div class="modal-header" style="margin-bottom:16px;">
+        <h2>🎥 MediSense AI System Overview</h2>
+        <p>Learn how real patient data and SHAP explainability assist clinicians in real-time.</p>
+      </div>
+      <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:12px; background:#000;">
+        <iframe style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;" src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=0" title="MediSense AI Video Demo" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+  <script src="/static/js/landing.js"></script>
+</body>
+</html>

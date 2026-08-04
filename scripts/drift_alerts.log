@@ -1,0 +1,4 @@
+# Drift Alerts Log — MediSense AI Performance Drift Monitor
+2026-08-01 15:05:26,272 [INFO] STATUS OK: DIABETES performance stable (drift: 2.54% <= 3.0%).
+2026-08-01 15:05:26,274 [INFO] STATUS OK: HEART performance stable (drift: 1.18% <= 3.0%).
+2026-08-01 15:05:26,275 [INFO] STATUS OK: LIVER performance stable (drift: 2.08% <= 3.0%).

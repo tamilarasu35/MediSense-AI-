@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{% block title %}MediSense AI{% endblock %}</title>
+<meta name="description" content="MediSense AI — Clinical disease prediction with SHAP explainability"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+{% block head %}{% endblock %}
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">🧬</span>
+    <span class="brand-text">MediSense <span class="brand-ai">AI</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="/" class="{% if request.path=='/' %}active{% endif %}">
+      <span>🏠</span> Dashboard
+    </a></li>
+    <li><a href="/benchmark" class="{% if request.path=='/benchmark' %}active{% endif %}">
+      <span>📊</span> Benchmark
+    </a></li>
+    <li><a href="/explainability" class="{% if request.path=='/explainability' %}active{% endif %}">
+      <span>🔬</span> SHAP Explainability
+    </a></li>
+    <li><a href="/predict" class="{% if request.path=='/predict' %}active{% endif %}">
+      <span>🩺</span> Live Prediction
+    </a></li>
+  </ul>
+</nav>
+
+<main class="main-content">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <p>MediSense AI &copy; 2026 — Research Project &nbsp;·&nbsp; 
+     Phase 3: SHAP Explainability Layer &nbsp;·&nbsp;
+     Built with Python, scikit-learn, SHAP & Flask</p>
+</footer>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

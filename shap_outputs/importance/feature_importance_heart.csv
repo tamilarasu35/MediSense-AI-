@@ -1,0 +1,14 @@
+Feature,Mean_SHAP,Rank,Clinical_Interpretation
+thalach,0.15969465782373105,1,Max heart rate achieved; lower values indicate poor cardiac reserve
+trestbps,0.05782647012249126,2,Resting blood pressure; hypertension risk marker
+exang,0.05744431720054234,3,Exercise-induced angina; direct cardiac stress indicator
+oldpeak,0.02895498803179296,4,ST depression induced by exercise versus rest
+cp,0.026910062121933108,5,Strongest angina symptom indicator for heart disease
+ca,0.025777897378648242,6,Number of major vessels coloured by fluoroscopy
+age,0.018449017468088816,7,No clinical annotation available
+chol,0.018212250514906318,8,High cholesterol promotes coronary artery disease
+restecg,0.01338591146612143,9,Resting ECG results; LVH indicates cardiac abnormality
+slope,0.01108463963901287,10,Slope of peak exercise ST segment
+thal,0.011017412305418098,11,Thalassemia type; reversible defect indicates ischemia
+fbs,0.006998888075271999,12,Fasting blood sugar > 120 mg/dL indicates diabetes comorbidity
+sex,0.005496044138318078,13,Male sex is associated with higher early cardiac risk

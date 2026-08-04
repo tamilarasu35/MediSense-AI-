@@ -1,0 +1,9 @@
+Feature,Mean_SHAP,Rank,Clinical_Interpretation
+Age,0.14622774312432318,1,Older age increases cumulative metabolic risk
+Glucose,0.12533752370620987,2,Primary metabolic indicator for insulin resistance
+Pregnancies,0.12203227038077454,3,Higher pregnancies increase gestational diabetes risk
+SkinThickness,0.021250924943555762,4,Proxy for subcutaneous fat / insulin resistance
+BMI,0.01972474805317806,5,Body mass index; obesity correlates with insulin resistance
+Insulin,0.016432789790447686,6,Indirect marker of pancreatic beta-cell function
+BloodPressure,0.014214813962833302,7,Elevated BP is a common comorbidity with diabetes
+DiabetesPedigreeFunction,0.01253861939999022,8,Genetic predisposition to diabetes from family history
